@@ -28,8 +28,8 @@ const MAINNET_NETWORK = Object.freeze({
   appKitChain: "Arc",
   usdcAddress: "0x3600000000000000000000000000000000000000",
   identity: Object.freeze({
-    enabled: false,
-    registry: null,
+    enabled: true,
+    registry: "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
   }),
 });
 
@@ -64,3 +64,12 @@ export const CONFIRMED_AGENT_ID = "851421";
 export const CONFIRMED_IDENTITY_TX =
   "0xe8b29a7fe6150281e0917caea39c9cfc6d943d5904580a3cd74332209e93e490";
 export const CONFIRMED_IDENTITY_AT = "2026-07-19T19:07:12.000Z";
+
+// Mainnet identity evidence. Registered 2026-12-01 23:08:50 CST by the
+// operator wallet; gas 0.0051510271475 USDC. Registry verified against the
+// canonical ERC-8004 CREATE2 address (QuickNode Arc mainnet page and others).
+export const MAINNET_IDENTITY_REGISTRY = MAINNET_NETWORK.identity.registry;
+export const MAINNET_CONFIRMED_AGENT_ID = "495987";
+export const MAINNET_CONFIRMED_IDENTITY_TX =
+  "0xdfe6291972ae8714494f94b32f77b61925084d33928f1be7e0171c66b8add5f5";
+export const MAINNET_CONFIRMED_IDENTITY_AT = "2026-12-01T23:08:50+08:00";

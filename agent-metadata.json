@@ -10,8 +10,8 @@
     "settlement_evidence"
   ],
   "version": "0.2.0",
-  "network": "Arc Testnet",
-  "chain_id": 5042002,
+  "network": "Arc Mainnet",
+  "chain_id": 5042,
   "operator": "0x8b615E587C9636db67Dd93f4982116ce053EabDD",
   "repository": "https://github.com/kenvin-maker/arc-testnet-memo",
   "demo": "https://www.youtube.com/watch?v=3jFuRj20a8g"

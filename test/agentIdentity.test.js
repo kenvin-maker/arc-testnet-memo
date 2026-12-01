@@ -9,6 +9,9 @@ import {
   CONFIRMED_IDENTITY_TX,
   EXPECTED_ACCOUNT,
   IDENTITY_REGISTRY,
+  MAINNET_CONFIRMED_AGENT_ID,
+  MAINNET_CONFIRMED_IDENTITY_TX,
+  MAINNET_IDENTITY_REGISTRY,
 } from "../src/browser/arcConfig.js";
 import {
   ZERO_ADDRESS,
@@ -35,9 +38,21 @@ test("Arc config locks the official identity registry and expected wallet", () =
 test("public agent metadata is valid and identifies AgentTreasury Lite", async () => {
   const metadata = JSON.parse(await readFile(new URL("../agent-metadata.json", import.meta.url)));
   assert.equal(metadata.name, "AgentTreasury Lite");
-  assert.equal(metadata.chain_id, 5_042_002);
+  assert.equal(metadata.chain_id, 5_042);
   assert.equal(metadata.operator.toLowerCase(), EXPECTED_ACCOUNT);
   assert.ok(metadata.capabilities.includes("policy_gated_payments"));
+});
+
+test("Arc config records the verified mainnet identity", () => {
+  assert.equal(
+    MAINNET_IDENTITY_REGISTRY,
+    "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  );
+  assert.equal(MAINNET_CONFIRMED_AGENT_ID, "495987");
+  assert.equal(
+    MAINNET_CONFIRMED_IDENTITY_TX,
+    "0xdfe6291972ae8714494f94b32f77b61925084d33928f1be7e0171c66b8add5f5",
+  );
 });
 
 test("metadata URI validation accepts HTTPS and rejects unsafe inputs", () => {
